@@ -3,409 +3,273 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Daksh Desai | Portfolio</title>
-    <meta name="description" content="Portfolio website for Daksh Desai, Computer Science student." />
-    <meta name="theme-color" content="#03060f" />
+    <title>Daksh Desai, computer science student and developer</title>
+    <meta name="description" content="Daksh Desai studies computer science at Arizona State University and builds iOS apps, web apps and C++ tools. Plan a route through the projects on an interactive transit map." />
+    <meta name="theme-color" content="#111111" />
 
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-    <link rel="apple-touch-icon" href="assets/favicon.svg" />
-
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
     <link rel="canonical" href="https://dakshdesai42.github.io/" />
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://dakshdesai42.github.io/" />
     <meta property="og:site_name" content="Daksh Desai" />
-    <meta property="og:title" content="Daksh Desai | CS Portfolio" />
-    <meta property="og:description" content="Systems programming, C++, and data structures." />
+    <meta property="og:title" content="Daksh Desai" />
+    <meta property="og:description" content="iOS apps, web apps and C++ tools, drawn as a transit map you can route through." />
     <meta property="og:image" content="https://dakshdesai42.github.io/assets/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Daksh Desai — CS portfolio" />
-
+    <meta property="og:image:alt" content="Daksh Desai's projects drawn as five colored transit lines" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Daksh Desai | CS Portfolio" />
-    <meta name="twitter:description" content="Systems programming, C++, and data structures." />
-    <meta name="twitter:image" content="https://dakshdesai42.github.io/assets/og-image.png" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap"
-      onload="this.onload=null;this.rel='stylesheet'"
-    />
-    <noscript>
-      <link
-        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap"
-        rel="stylesheet"
-      />
-    </noscript>
-
+    <link rel="preload" href="assets/fonts/overpass-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
   </head>
   <body>
-    <div class="loader" id="loader">
-      <div class="loader-content">
-        <div class="logo-container">
-          <div class="dd-logo-text">DD</div>
-          <div class="logo-glow"></div>
+    <a class="skip" href="#projects">Skip to projects</a>
+
+    <header class="bar">
+      <a class="bar-name" href="#top">Daksh Desai</a>
+      <nav aria-label="Main">
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero wrap" aria-labelledby="name">
+        <div class="hero-head">
+          <h1 id="name">Daksh Desai</h1>
+          <p>
+            I’m a computer science student at Arizona State University. I build iOS apps, web apps and
+            C++ tools, and I’m looking for internships and new-grad roles.
+          </p>
         </div>
-        <div class="loader-text">
-          <span class="loader-name">DAKSH DESAI</span>
-          <div class="loader-bar">
-            <div class="loader-progress"></div>
+
+        <div class="planner" id="planner" hidden>
+          <div class="map" id="map" aria-hidden="true"></div>
+          <form class="trip" id="trip">
+            <div class="trip-field">
+              <label for="from">From</label>
+              <select id="from"></select>
+            </div>
+            <div class="trip-field">
+              <label for="to">To</label>
+              <select id="to"></select>
+            </div>
+            <div class="trip-result" id="trip-result" role="status"></div>
+          </form>
+        </div>
+      </section>
+
+      <div id="projects">
+        <article class="line" id="spendwise" data-line="S" data-doc="SpendWise">
+          <header class="sign">
+            <div class="wrap">
+              <span class="bullet" aria-hidden="true">S</span>
+              <h2>SpendWise</h2>
+              <p>An iPhone app for budgets, bills and shared expenses.</p>
+            </div>
+          </header>
+          <div class="wrap track">
+            <ul class="stops" aria-label="Built with">
+              <li>Swift</li><li>SwiftUI</li><li>Firebase</li><li>Cloud Functions</li><li>TypeScript</li><li>Plaid</li>
+            </ul>
+            <div class="body">
+              <div class="copy">
+                <img class="app-icon" src="assets/spendwise-icon.webp" alt="SpendWise app icon" width="320" height="320" loading="lazy" />
+                <p class="lead">
+                  SpendWise tracks personal spending, savings goals and recurring bills, and splits group
+                  costs between friends in more than one currency.
+                </p>
+                <p>
+                  It started as a React prototype. I rebuilt it as a native SwiftUI app with home screen
+                  widgets and Siri shortcuts, backed by Firebase. It’s now about 60,000 lines of Swift
+                  with around 400 tests.
+                </p>
+                <p>
+                  Expenses sort themselves: an on-device naive Bayes classifier learns which category you
+                  use for each merchant, so nothing has to leave the phone to be categorized.
+                </p>
+                <a class="go" href="https://github.com/dakshdesai42/SpendWise">SpendWise on GitHub</a>
+              </div>
+
+              <div class="demo" id="settle" data-noindex>
+                <h3>Settle a group trip</h3>
+                <p>
+                  Change what each person paid. The biggest debtor pays the biggest creditor until everyone
+                  is even, the same greedy approach SpendWise uses to simplify debts.
+                </p>
+                <div class="settle-inputs" id="settle-inputs"></div>
+                <ul class="settle-out" id="settle-out" aria-live="polite"></ul>
+              </div>
+            </div>
           </div>
+        </article>
+
+        <article class="line" id="pathfinder" data-line="P" data-doc="Pathfinder">
+          <header class="sign">
+            <div class="wrap">
+              <span class="bullet" aria-hidden="true">P</span>
+              <h2>Pathfinder</h2>
+              <p>Dijkstra’s shortest path in C++, with pictures.</p>
+            </div>
+          </header>
+          <div class="wrap track">
+            <ul class="stops" aria-label="Built with">
+              <li>C++17</li><li>Adjacency list</li><li>Min-heap</li><li>Graphviz</li>
+            </ul>
+            <div class="body">
+              <div class="copy">
+                <p class="lead">
+                  Pathfinder reads a weighted graph, finds the cheapest route between two nodes, and exports
+                  a Graphviz file with that route highlighted.
+                </p>
+                <p>
+                  It uses an adjacency list and a min-heap priority queue, and stops as soon as the
+                  destination is settled instead of exploring the whole graph.
+                </p>
+                <p data-noindex>
+                  The map at the top of this page runs the same algorithm. The board shows every step of
+                  your last trip.
+                </p>
+                <figure>
+                  <img src="assets/graph.png" alt="Weighted graph with the shortest path from node 0 through node 2 to node 3 highlighted" width="507" height="197" loading="lazy" />
+                  <figcaption>Pathfinder’s own output for a six-node graph</figcaption>
+                </figure>
+                <a class="go" href="https://github.com/dakshdesai42/Pathfinder---Graph-Visualizer-">Pathfinder on GitHub</a>
+              </div>
+
+              <div class="board" data-noindex>
+                <h3 id="board-title">Last trip</h3>
+                <div class="board-scroll" tabindex="0" role="region" aria-labelledby="board-title">
+                  <table>
+                    <thead><tr><th scope="col">Step</th><th scope="col">Settled</th><th scope="col">Cost</th><th scope="col">Next up</th></tr></thead>
+                    <tbody id="board"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="line" id="search" data-line="M" data-doc="Mini Search Engine">
+          <header class="sign">
+            <div class="wrap">
+              <span class="bullet" aria-hidden="true">M</span>
+              <h2>Mini Search Engine</h2>
+              <p>Ranked search over a folder of local files.</p>
+            </div>
+          </header>
+          <div class="wrap track">
+            <ul class="stops" aria-label="Built with">
+              <li>C++</li><li>Tokenizer</li><li>Inverted index</li><li>TF-IDF</li>
+            </ul>
+            <div class="body">
+              <div class="copy">
+                <p class="lead">
+                  It builds an inverted index of your text files, normalizes the words, and ranks matches with
+                  TF-IDF so rare words count for more than common ones.
+                </p>
+                <p>Each run can write a Markdown report and an SVG chart of the top terms.</p>
+                <figure>
+                  <img src="assets/top_terms.svg" alt="Bar chart of the most frequent terms in an indexed folder" width="900" height="520" loading="lazy" />
+                  <figcaption>A top-terms chart generated by the engine</figcaption>
+                </figure>
+              </div>
+
+              <div class="demo" data-noindex>
+                <h3><label for="q">Search this page</label></h3>
+                <p>A small JavaScript version of the same idea, indexing the sections you’re reading.</p>
+                <input id="q" type="search" value="python app" autocomplete="off" spellcheck="false" />
+                <p class="tries">Try
+                  <button type="button">swift</button>
+                  <button type="button">shortest path</button>
+                  <button type="button">internships</button>
+                </p>
+                <ol class="hits" id="hits" aria-live="polite"></ol>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="pair">
+          <article class="line" id="openclaw" data-line="O" data-doc="OpenClaw Studio">
+            <header class="sign">
+              <div class="wrap">
+                <span class="bullet" aria-hidden="true">O</span>
+                <h2>OpenClaw Studio</h2>
+                <p>Set up a personal AI agent from your phone.</p>
+              </div>
+            </header>
+            <div class="wrap track">
+              <ul class="stops" aria-label="Built with">
+                <li>TypeScript</li><li>Next.js</li><li>Express</li><li>Redis + BullMQ</li><li>SQLite</li>
+              </ul>
+              <div class="copy">
+                <p class="lead">Pick a template, choose what the agent may do, then chat with it. No terminal and no YAML.</p>
+                <p>
+                  Risky permissions stay locked until you turn on advanced mode, every agent keeps an audit log,
+                  and provisioning runs through a job queue.
+                </p>
+                <a class="go" href="https://github.com/dakshdesai42/openclaw-studio">OpenClaw Studio on GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="line" id="arena" data-line="A" data-doc="Accountability Arena">
+            <header class="sign">
+              <div class="wrap">
+                <span class="bullet" aria-hidden="true">A</span>
+                <h2>Accountability Arena</h2>
+                <p>Keep a habit by competing with your friends.</p>
+              </div>
+            </header>
+            <div class="wrap track">
+              <ul class="stops" aria-label="Built with">
+                <li>Python</li><li>Flask</li><li>SQLAlchemy</li><li>SQLite</li><li>JavaScript</li>
+              </ul>
+              <div class="copy">
+                <p class="lead">Start a challenge, share the code, and check in once a day to climb the leaderboard.</p>
+                <p>
+                  Consecutive days build a streak worth bonus points, and longer streaks unlock achievements.
+                  It’s a web app that installs to a phone’s home screen.
+                </p>
+                <a class="go" href="https://github.com/dakshdesai42/social_contract">Accountability Arena on GitHub</a>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
-      <div class="loader-particles" id="particles"></div>
-    </div>
 
-    <div class="starfield" aria-hidden="true"></div>
-    <div class="nebula" aria-hidden="true"></div>
-    <div class="noise-overlay"></div>
-    <div class="gradient-orb gradient-orb-1"></div>
-    <div class="gradient-orb gradient-orb-2"></div>
-
-    <div class="page-wrapper" id="page-wrapper">
-      
-      <header class="container header">
-        <a class="logo" href="#">
-          <span class="logo-text">DD</span>
-          <span class="logo-dot"></span>
-        </a>
-
-        <button class="mobile-toggle" aria-label="Toggle navigation">
-          <div class="hamburger-line"></div>
-          <div class="hamburger-line"></div>
-        </button>
-
-        <nav class="nav" id="nav-menu" aria-label="Primary navigation">
-          <a href="#about" class="nav-link">
-            <span class="nav-number">01</span>
-            <span class="nav-text">About</span>
-          </a>
-          <a href="#projects" class="nav-link">
-            <span class="nav-number">02</span>
-            <span class="nav-text">Projects</span>
-          </a>
-          <a href="#contact" class="nav-link">
-            <span class="nav-number">03</span>
-            <span class="nav-text">Contact</span>
-          </a>
-        </nav>
-        <div class="header-line"></div>
-      </header>
-
-      <main class="container main-content">
-        <section class="hero">
-          <div class="hero-badge">
-            <span class="badge-dot"></span>
-            <span>Available for opportunities</span>
-          </div>
-          
-          <h1 class="hero-title" aria-label="Introduction">
-            <span class="title-line title-line-1">
-              <span class="title-word">Hey,</span>
-            </span>
-            <span class="title-line title-line-2">
-              <span class="title-word">I'm</span>
-              <span class="title-word title-name">Daksh</span>
-              <span class="title-word title-name">Desai</span>
-              <span class="title-cursor">_</span>
-            </span>
-          </h1>
-
-          <p class="subtitle">
-            Computer Science student crafting high-performance software through 
-            <span class="highlight">systems programming</span>, 
-            <span class="highlight">data structures</span>, and 
-            <span class="highlight">algorithmic thinking</span>.
+      <section class="about wrap" id="about" data-doc="About" aria-labelledby="about-title">
+        <h2 id="about-title">About</h2>
+        <div>
+          <p class="lead">
+            I study computer science at Arizona State University in Tempe. I like working at both ends: the
+            data structures underneath, and the screen someone actually touches.
           </p>
-
-          <div class="cta">
-            <a class="btn btn-primary" href="#projects">
-              <span class="btn-text">View Projects</span>
-              <span class="btn-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M7 17L17 7M17 7H7M17 7V17"/>
-                </svg>
-              </span>
-            </a>
-            <a class="btn btn-secondary" href="#contact">
-              <span class="btn-text">Get in Touch</span>
-            </a>
-          </div>
-          
-          <a href="#about" class="hero-scroll-indicator" aria-label="Scroll to About section">
-            <span class="scroll-text">Scroll</span>
-            <div class="scroll-line">
-              <div class="scroll-dot"></div>
-            </div>
-          </a>
-        </section>
-
-        <section id="about" class="section section-about" data-section>
-          <div class="section-header">
-            <span class="section-number">01</span>
-            <h2 class="section-title">About</h2>
-            <div class="section-line"></div>
-          </div>
-          
-          <div class="about-content">
-            <p class="about-text">
-              I'm a sophomore Computer Science student at <span class="text-accent">Arizona State University</span>, 
-              specializing in low-level systems and data structures. I'm committed to shipping clean, 
-              documented code that solves real problems.
-            </p>
-
-            <div class="skills-section">
-              <span class="skills-label">Tech Stack</span>
-              <ul class="pill-row" aria-label="Skills">
-                <li class="pill" data-skill="c">
-                  <span class="pill-icon">◆</span>
-                  <span>C</span>
-                </li>
-                <li class="pill" data-skill="cpp">
-                  <span class="pill-icon">◆</span>
-                  <span>C++</span>
-                </li>
-                <li class="pill" data-skill="python">
-                  <span class="pill-icon">◆</span>
-                  <span>Python</span>
-                </li>
-                <li class="pill" data-skill="linux">
-                  <span class="pill-icon">◆</span>
-                  <span>Linux</span>
-                </li>
-                <li class="pill" data-skill="git">
-                  <span class="pill-icon">◆</span>
-                  <span>Git</span>
-                </li>
-                <li class="pill" data-skill="ds">
-                  <span class="pill-icon">◆</span>
-                  <span>Data Structures</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <section id="projects" class="section section-projects" data-section>
-          <div class="section-header">
-            <span class="section-number">02</span>
-            <h2 class="section-title">Projects</h2>
-            <div class="section-line"></div>
-          </div>
-
-          <div class="grid">
-            <article class="card card-clickable" data-tilt>
-              <a
-                class="card-overlay"
-                            href="https://github.com/dakshdesai42/SpendWise"
-                target="_blank"
-                rel="noopener"
-                aria-label="Open SpendWise on GitHub"
-              ></a>
-              
-              <div class="card-number">01</div>
-              <div class="card-content">
-                <div class="card-tech">TypeScript · React · Firebase</div>
-                <h3 class="card-title">SpendWise</h3>
-                <p class="card-description">
-Mobile-first personal finance tracker with Plaid bank linking, budget management, and real-time transaction sync for iOS and Android.
-                </p>
-              </div>
-
-              <div class="card-footer">
-                <div class="card-links">
-                            <a href="https://github.com/dakshdesai42/SpendWise" target="_blank" rel="noopener">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                      <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                    </svg>
-                    <span>View Code</span>
-                  </a>
-                </div>
-                <div class="card-arrow">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                    <path d="M7 17L17 7M17 7H7M17 7V17"/>
-                  </svg>
-                </div>
-              </div>
-            </article>
-
-            <article class="card card-clickable card-featured" data-tilt>
-              <a
-                class="card-overlay"
-                href="https://github.com/dakshdesai42/Pathfinder---Graph-Visualizer-"
-                target="_blank"
-                rel="noopener"
-                aria-label="Open Pathfinder Graph Visualizer on GitHub"
-              ></a>
-
-              <div class="card-number">02</div>
-              <div class="card-media">
-                <img
-                  src="assets/graph.png"
-                  alt="Dijkstra shortest path visualization"
-                  width="507"
-                  height="197"
-                  loading="lazy"
-                />
-                <div class="card-media-overlay"></div>
-              </div>
-              
-              <div class="card-content">
-                <div class="card-tech">C++ · Graphviz · Min-Heap</div>
-                <h3 class="card-title">Pathfinder — Dijkstra</h3>
-                <p class="card-description">
-                  Implementation of Dijkstra's shortest-path algorithm using adjacency lists
-                  and a min-heap, with Graphviz integration to visualize search execution.
-                </p>
-              </div>
-
-              <div class="card-footer">
-                <div class="card-links">
-                  <a
-                    href="https://github.com/dakshdesai42/Pathfinder---Graph-Visualizer-"
-                    target="_blank"
-                    rel="noopener"
-                  >
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                      <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                    </svg>
-                    <span>View Code</span>
-                  </a>
-                </div>
-                <div class="card-arrow">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                    <path d="M7 17L17 7M17 7H7M17 7V17"/>
-                  </svg>
-                </div>
-              </div>
-            </article>
-
-            <article class="card card-clickable" data-tilt>
-              <a
-                class="card-overlay"
-                href="https://github.com/dakshdesai42"
-                target="_blank"
-                rel="noopener"
-                aria-label="Open Mini Search Engine on GitHub"
-              ></a>
-
-              <div class="card-number">03</div>
-              <div class="card-media">
-                <img
-                  src="assets/top_terms.svg"
-                  alt="Top terms SVG chart"
-                  width="900"
-                  height="520"
-                  loading="lazy"
-                />
-                <div class="card-media-overlay"></div>
-              </div>
-              
-              <div class="card-content">
-                <div class="card-tech">C++ · TF-IDF · Inverted Index</div>
-                <h3 class="card-title">Mini Search Engine</h3>
-                <p class="card-description">
-                  Local-file search engine utilizing an inverted index, token normalization, 
-                  and TF-IDF ranking. Generates Markdown reports and SVG charts.
-                </p>
-              </div>
-
-              <div class="card-footer">
-                <div class="card-links">
-                  <a href="https://github.com/dakshdesai42" target="_blank" rel="noopener">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                      <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                    </svg>
-                    <span>View Code</span>
-                  </a>
-                </div>
-                <div class="card-arrow">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                    <path d="M7 17L17 7M17 7H7M17 7V17"/>
-                  </svg>
-                </div>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <section id="contact" class="section section-contact" data-section>
-          <div class="section-header">
-            <span class="section-number">03</span>
-            <h2 class="section-title">Contact</h2>
-            <div class="section-line"></div>
-          </div>
-          
-          <div class="contact-content">
-            <p class="contact-text">
-              I'm currently looking for <span class="text-accent">internships</span> and 
-              <span class="text-accent">new grad opportunities</span>. Let's build something together.
-            </p>
-            
-            <div class="contact-email-wrapper">
-              <a href="mailto:ddesai35@asu.edu" class="contact-email">
-                <span class="email-label">Email me at</span>
-                <span class="email-address">ddesai35@asu.edu</span>
-                <span class="email-arrow">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M7 17L17 7M17 7H7M17 7V17"/>
-                  </svg>
-                </span>
-              </a>
-              <button class="btn-copy" id="copy-email-btn" aria-label="Copy email address">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                </svg>
-              </button>
-            </div>
-
-            <ul class="social-links">
-              <li>
-                <a href="https://github.com/dakshdesai42" target="_blank" rel="noopener" class="social-link">
-                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                  </svg>
-                  <span>GitHub</span>
-                </a>
-              </li>
-              <li>
-                <a href="https://linkedin.com/in/yourprofile" target="_blank" rel="noopener" class="social-link">
-                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                  </svg>
-                  <span>LinkedIn</span>
-                </a>
-              </li>
-            </ul>
-          </div>
-        </section>
-      </main>
-
-      <footer class="container footer">
-        <div class="footer-content">
-          <div class="footer-left">
-            <span class="footer-logo">DD</span>
-            <small>© <span id="year"></span> Daksh Desai</small>
-          </div>
-          <div class="footer-right">
-            <span class="footer-status">
-              <span class="status-dot"></span>
-              <span>Built with passion</span>
-            </span>
-          </div>
+          <p>
+            Lately that means native iOS and full-stack apps, with a growing interest in machine learning,
+            especially the visual side of it. I’m happy to collaborate on mobile apps, developer tools or
+            anything ML.
+          </p>
         </div>
-      </footer>
-    </div>
+      </section>
+    </main>
 
-    <!-- Toast notification container -->
-    <div id="toast-container"></div>
-
-    <script src="script.js"></script>
+    <footer class="exit" id="contact" data-doc="Contact">
+      <div class="wrap">
+        <h2>Contact</h2>
+        <p>I’m looking for internships and new-grad roles. Email is the quickest way to reach me.</p>
+        <p class="exit-mail">
+          <a href="mailto:ddesai35@asu.edu">ddesai35@asu.edu</a>
+          <button type="button" id="copy" data-noindex>Copy address</button>
+        </p>
+        <p class="exit-links"><a href="https://github.com/dakshdesai42">GitHub: dakshdesai42</a></p>
+      </div>
+    </footer>
   </body>
 </html>
