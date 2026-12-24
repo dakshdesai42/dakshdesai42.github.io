@@ -4,27 +4,27 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Daksh Desai, computer science student and developer</title>
-    <meta name="description" content="Daksh Desai studies computer science at Arizona State University and builds iOS apps, web apps and C++ tools. Plan a route through the projects on an interactive transit map." />
+    <meta name="description" content="Daksh Desai studies computer science at Arizona State University and builds iOS apps, web apps and C++ tools. Plan a route through the projects on an interactive 3D transit map." />
     <meta name="theme-color" content="#111111" />
 
-    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon-Bo-AXt-j.svg" />
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
     <link rel="canonical" href="https://dakshdesai42.github.io/" />
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://dakshdesai42.github.io/" />
     <meta property="og:site_name" content="Daksh Desai" />
     <meta property="og:title" content="Daksh Desai" />
-    <meta property="og:description" content="iOS apps, web apps and C++ tools, drawn as a transit map you can route through." />
+    <meta property="og:description" content="iOS apps, web apps and C++ tools, drawn as a 3D transit map you can route through." />
     <meta property="og:image" content="https://dakshdesai42.github.io/assets/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Daksh Desai's projects drawn as five colored transit lines" />
+    <meta property="og:image:alt" content="Daksh Desai's projects drawn as a 3D transit map with six colored lines" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="preload" href="assets/fonts/overpass-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css" />
-    <script src="script.js" defer></script>
+    <script type="module" crossorigin src="./assets/index-CsWuQe28.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/data-CyfQfpDe.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-D9bx8I5R.css">
   </head>
   <body>
     <a class="skip" href="#projects">Skip to projects</a>
@@ -50,6 +50,7 @@
 
         <div class="planner" id="planner" hidden>
           <div class="map" id="map" aria-hidden="true"></div>
+          <button type="button" class="map-toggle" id="map-toggle" hidden>Flat map</button>
           <form class="trip" id="trip">
             <div class="trip-field">
               <label for="from">From</label>
@@ -59,7 +60,10 @@
               <label for="to">To</label>
               <select id="to"></select>
             </div>
-            <div class="trip-result" id="trip-result" role="status"></div>
+            <div class="trip-result" id="trip-result" role="status">
+              Pick any stop on the map and my Pathfinder project, in C++, finds the cheapest way there.
+              Each stop costs 2 and changing lines costs 3.
+            </div>
           </form>
         </div>
       </section>
@@ -75,11 +79,11 @@
           </header>
           <div class="wrap track">
             <ul class="stops" aria-label="Built with">
-              <li>Swift</li><li>SwiftUI</li><li>Firebase</li><li>Cloud Functions</li><li>TypeScript</li><li>Plaid</li>
+              <li>Swift</li><li>SwiftUI</li><li>WidgetKit</li><li>App Intents</li><li>Firebase</li><li>Cloud Functions</li><li>TypeScript</li><li>Plaid</li>
             </ul>
             <div class="body">
               <div class="copy">
-                <img class="app-icon" src="assets/spendwise-icon.webp" alt="SpendWise app icon" width="320" height="320" loading="lazy" />
+                <img class="app-icon" src="./assets/spendwise-icon-Blt2kilh.webp" alt="SpendWise app icon" width="320" height="320" loading="lazy" />
                 <p class="lead">
                   SpendWise tracks personal spending, savings goals and recurring bills, and splits group
                   costs between friends in more than one currency.
@@ -132,11 +136,11 @@
                   destination is settled instead of exploring the whole graph.
                 </p>
                 <p data-noindex>
-                  The map at the top of this page runs the same algorithm. The board shows every step of
-                  your last trip.
+                  The map at the top of this page is routed by this exact C++ code, compiled to WebAssembly.
+                  The board shows every step it took on your last trip.
                 </p>
                 <figure>
-                  <img src="assets/graph.png" alt="Weighted graph with the shortest path from node 0 through node 2 to node 3 highlighted" width="507" height="197" loading="lazy" />
+                  <img src="./assets/graph-Cj6cspyC.png" class="padded" alt="Weighted graph with the shortest path from node 0 through node 2 to node 3 highlighted" width="507" height="197" loading="lazy" />
                   <figcaption>Pathfinder’s own output for a six-node graph</figcaption>
                 </figure>
                 <a class="go" href="https://github.com/dakshdesai42/Pathfinder---Graph-Visualizer-">Pathfinder on GitHub</a>
@@ -146,7 +150,7 @@
                 <h3 id="board-title">Last trip</h3>
                 <div class="board-scroll" tabindex="0" role="region" aria-labelledby="board-title">
                   <table>
-                    <thead><tr><th scope="col">Step</th><th scope="col">Settled</th><th scope="col">Cost</th><th scope="col">Next up</th></tr></thead>
+                    <thead><tr><th scope="col">Step</th><th scope="col">Settled</th><th scope="col">Cost</th><th scope="col">Next</th></tr></thead>
                     <tbody id="board"></tbody>
                   </table>
                 </div>
@@ -175,7 +179,7 @@
                 </p>
                 <p>Each run can write a Markdown report and an SVG chart of the top terms.</p>
                 <figure>
-                  <img src="assets/top_terms.svg" alt="Bar chart of the most frequent terms in an indexed folder" width="900" height="520" loading="lazy" />
+                  <img src="./assets/top_terms-CS3zIvz6.svg" alt="Bar chart of the most frequent terms in an indexed folder" width="900" height="520" loading="lazy" />
                   <figcaption>A top-terms chart generated by the engine</figcaption>
                 </figure>
               </div>
@@ -206,7 +210,7 @@
             </header>
             <div class="wrap track">
               <ul class="stops" aria-label="Built with">
-                <li>TypeScript</li><li>Next.js</li><li>Express</li><li>Redis + BullMQ</li><li>SQLite</li>
+                <li>TypeScript</li><li>React</li><li>Next.js</li><li>Tailwind CSS</li><li>NextAuth</li><li>Express</li><li>Redis + BullMQ</li><li>SQLite</li>
               </ul>
               <div class="copy">
                 <p class="lead">Pick a template, choose what the agent may do, then chat with it. No terminal and no YAML.</p>
@@ -229,7 +233,7 @@
             </header>
             <div class="wrap track">
               <ul class="stops" aria-label="Built with">
-                <li>Python</li><li>Flask</li><li>SQLAlchemy</li><li>SQLite</li><li>JavaScript</li>
+                <li>Python</li><li>Flask</li><li>SQLAlchemy</li><li>PostgreSQL</li><li>SQLite</li><li>JavaScript</li>
               </ul>
               <div class="copy">
                 <p class="lead">Start a challenge, share the code, and check in once a day to climb the leaderboard.</p>
@@ -242,6 +246,48 @@
             </div>
           </article>
         </div>
+
+        <article class="line" id="site" data-line="T" data-doc="This Site">
+          <header class="sign">
+            <div class="wrap">
+              <span class="bullet" aria-hidden="true">T</span>
+              <h2>This Site</h2>
+              <p>A 3D map in the browser, with C++ doing the thinking.</p>
+            </div>
+          </header>
+          <div class="wrap track">
+            <ul class="stops" aria-label="Built with">
+              <li>TypeScript</li><li>Three.js</li><li>WebGL</li><li>GSAP</li><li>C++</li><li>WebAssembly</li><li>Vite</li>
+            </ul>
+            <div class="body">
+              <div class="copy">
+                <p class="lead">
+                  The map is a live Three.js scene. Every trip you plan is solved by Pathfinder’s C++ source,
+                  compiled to a 30 KB WebAssembly file.
+                </p>
+                <p>
+                  GSAP lays the tracks as you scroll. If your browser has no WebGL, or you’ve asked for less
+                  motion, you get a flat map with the same routes.
+                </p>
+                <a class="go" href="https://github.com/dakshdesai42/dakshdesai42.github.io">This site on GitHub</a>
+              </div>
+
+              <div class="demo" data-noindex>
+                <h3>Race C++ against JavaScript</h3>
+                <p>
+                  Both run Dijkstra corner to corner across a grid of 40,000 junctions, right here on your
+                  device.
+                </p>
+                <dl class="race">
+                  <div><dt>C++ in WebAssembly</dt><dd id="race-cpp">Not run</dd><i id="race-cpp-bar"></i></div>
+                  <div><dt>JavaScript</dt><dd id="race-js">Not run</dd><i id="race-js-bar"></i></div>
+                </dl>
+                <button type="button" class="go" id="race">Start the race</button>
+                <p class="race-note" id="race-note" role="status"></p>
+              </div>
+            </div>
+          </div>
+        </article>
       </div>
 
       <section class="about wrap" id="about" data-doc="About" aria-labelledby="about-title">

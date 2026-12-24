@@ -2,14 +2,14 @@
 
 @font-face {
   font-family: 'Overpass';
-  src: url('assets/fonts/overpass-latin-wght-normal.woff2') format('woff2');
+  src: url('./fonts/overpass-latin-wght-normal.woff2') format('woff2');
   font-weight: 100 900;
   font-display: swap;
 }
 
 @font-face {
   font-family: 'Overpass Mono';
-  src: url('assets/fonts/overpass-mono-latin-wght-normal.woff2') format('woff2');
+  src: url('./fonts/overpass-mono-latin-wght-normal.woff2') format('woff2');
   font-weight: 300 700;
   font-display: swap;
 }
@@ -28,6 +28,7 @@
   --M: #ffcb05;
   --O: #0b5fd8;
   --A: #ff7a1a;
+  --T: #7a2bd0;
 
   --sans: 'Overpass', 'Helvetica Neue', Arial, sans-serif;
   --mono: 'Overpass Mono', ui-monospace, Menlo, Consolas, monospace;
@@ -41,6 +42,7 @@
 [data-line='O'] { --line: var(--O); }
 [data-line='M'] { --line: var(--M); --on: var(--ink); }
 [data-line='A'] { --line: var(--A); --on: var(--ink); }
+[data-line='T'] { --line: var(--T); }
 [data-line='W'] { --line: var(--ink); }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -58,6 +60,8 @@ img { display: block; max-width: 100%; height: auto; }
 ul, ol { list-style: none; }
 a { color: inherit; }
 button, input, select { font: inherit; color: inherit; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 h1, h2, h3 { line-height: 1; text-wrap: balance; }
 
@@ -111,9 +115,39 @@ h1 {
   white-space: nowrap;
 }
 
+/* Split into letters by motion.ts; each one's weight follows the pointer */
+.letters { display: inline-flex; }
+.letters span { display: inline-block; text-align: center; font-variation-settings: 'wght' 800; transition: font-variation-settings 0.25s ease-out; }
+
 .hero-head p { max-width: 46ch; line-height: 1.45; }
 
+.planner { position: relative; }
 .map { margin-top: clamp(12px, 2vw, 24px); }
+
+/* The 3D scene runs edge to edge; its labels are HTML laid over the canvas */
+.map.is-3d {
+  position: relative;
+  width: 100vw;
+  height: clamp(380px, min(60svh, 52vw), 700px);
+  margin: 0 calc(50% - 50vw);
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.map.is-3d.portrait { height: min(160vw, 760px); max-width: none; }
+.map.dragging { cursor: grabbing; }
+.map canvas { display: block; }
+.labels { position: absolute; inset: 0; font-size: var(--size, 15px); font-weight: 600; line-height: 1.1; }
+.label { position: absolute; left: 0; top: 0; width: max-content; padding-top: 0.15em; cursor: pointer; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 5px #fff, 0 0 8px #fff; transition: opacity 0.4s; }
+.label.name { font-weight: 800; font-size: 1.12em; }
+.label:hover, .hit:hover + .label { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.label.dim { opacity: 0.45; }
+.labels .hit { position: absolute; left: 0; top: 0; width: 40px; height: 40px; cursor: pointer; }
+
+.map-toggle { position: relative; z-index: 2; display: block; margin: -40px 0 0 auto; min-height: 40px; padding: 4px 14px 0; border: 2px solid var(--ink); background: #fff; font-weight: 700; font-size: 1rem; cursor: pointer; }
+.is-flat + .map-toggle { margin-top: 4px; }
+.map-toggle:hover { background: var(--ink); color: #fff; }
 .map svg { display: block; width: 100%; height: auto; overflow: visible; }
 
 .m-seg { fill: none; stroke: var(--line); stroke-width: 12; stroke-linecap: round; transition: opacity 0.3s; }
@@ -138,7 +172,6 @@ h1 {
 .routed .m-seg:not(.on) { opacity: 0.16; }
 .routed .m-stop:not(.on) text:not(.letter) { opacity: 0.45; }
 .routed .m-stop:not(.on) .end { fill: color-mix(in srgb, var(--line) 35%, #fff); }
-.m-train { fill: var(--ink); stroke: #fff; stroke-width: 3; }
 
 .drawing .m-seg:not([data-line='W']) { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 0.45s linear forwards; animation-delay: calc(var(--i) * 0.13s); }
 @keyframes draw { to { stroke-dashoffset: 0; } }
@@ -148,7 +181,7 @@ h1 {
   grid-template-columns: 200px 200px 1fr;
   gap: 16px 24px;
   align-items: start;
-  margin-top: 28px;
+  margin-top: 16px;
   padding: 20px 24px;
   background: var(--platform);
 }
@@ -213,7 +246,13 @@ select, input {
 
 /* The line runs out of the sign and down past each stop */
 .stops { position: relative; padding: 44px 0 72px; }
-.stops::before { content: ''; position: absolute; left: 6px; top: 0; bottom: 0; width: 12px; background: var(--line); }
+.stops::before { content: ''; position: absolute; left: 6px; top: 0; bottom: 0; width: 12px; background: var(--line); transform: scaleY(var(--fill, 1)); transform-origin: top; }
+/* With motion on, a train leads the track down and each stop lights as it passes */
+.stops.laying::after { content: ''; position: absolute; left: 1px; top: max(0px, var(--fill) * 100% - 44px); width: 22px; height: 44px; border: 3px solid #fff; border-radius: 7px; background: linear-gradient(var(--ink) 62%, var(--amber) 62% 78%, var(--ink) 78%); z-index: 1; }
+.stops.laying li { opacity: 0.35; transition: opacity 0.3s; }
+.stops.laying li.reached { opacity: 1; }
+.stops.laying li::before { transform: scale(0.6); transition: transform 0.35s cubic-bezier(0.3, 1.9, 0.5, 1); }
+.stops.laying li.reached::before { transform: none; }
 .stops li { position: relative; padding: 9px 0 9px 40px; font-weight: 600; line-height: 1.3; }
 .stops li::before {
   content: '';
@@ -241,7 +280,7 @@ select, input {
 .go:hover { background: var(--line, var(--O)); color: var(--on, #fff); }
 
 figure img { width: 100%; background: var(--ink); }
-figure img[src$='.png'] { padding: 20px; }
+figure img.padded { padding: 20px; }
 figcaption { margin-top: 8px; font-size: 1rem; color: var(--quiet); }
 
 /* ---------- Demos ---------- */
@@ -255,8 +294,19 @@ figcaption { margin-top: 8px; font-size: 1rem; color: var(--quiet); }
 .settle-inputs input { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 
 .settle-out { margin-top: 22px; border-top: 2px solid var(--ink); }
-.settle-out li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0 8px; border-bottom: 1px solid #c3c8cc; }
+.settle-out li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 12px 0 8px; border-bottom: 1px solid #c3c8cc; }
 .settle-out b { font-family: var(--mono); font-weight: 600; }
+.settle-out i { height: 8px; margin-bottom: 4px; background: var(--line); transition: width 0.4s; }
+
+button.go { border: 0; cursor: pointer; }
+button.go:disabled { background: var(--quiet); cursor: progress; }
+.race { margin: 22px 0; }
+.race div { display: grid; grid-template-columns: 1fr auto; padding: 12px 0; border-top: 1px solid #c3c8cc; }
+.race dt { font-weight: 700; }
+.race dd { font-family: var(--mono); }
+.race i { grid-column: 1 / -1; height: 14px; width: 0; background: var(--line); transition: width 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.race div + div i { background: var(--ink); }
+.demo > .race-note { min-height: 3em; margin-top: 14px; }
 
 .demo input[type='search'] { margin-top: 18px; height: 56px; font-size: 1.25rem; }
 .demo .tries { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; color: var(--quiet); }
@@ -321,6 +371,7 @@ figcaption { margin-top: 8px; font-size: 1rem; color: var(--quiet); }
   .hero-head { grid-template-columns: 1fr; }
   h1 { font-size: min(17.2vw, 7rem); }
   .map { max-width: 520px; margin-inline: auto; }
+  .map-toggle { margin-top: 12px; }
   .trip { grid-template-columns: 1fr 1fr; gap: 14px; padding: 16px; margin-inline: -16px; }
   .trip-result { grid-column: 1 / -1; min-height: 104px; }
   .track, .pair .track, .about { grid-template-columns: minmax(0, 1fr); gap: 0; }
@@ -328,6 +379,11 @@ figcaption { margin-top: 8px; font-size: 1rem; color: var(--quiet); }
   .stops::before { bottom: 44px; }
   .body, .pair .copy { padding-block: 8px 64px; }
   .about { gap: 20px; padding-block: 64px; }
+}
+
+@media (max-width: 359px) {
+  .bar { font-size: 0.875rem; }
+  .bar nav { gap: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
