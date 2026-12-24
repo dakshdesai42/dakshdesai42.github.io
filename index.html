@@ -4,10 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Daksh Desai, computer science student and developer</title>
-    <meta name="description" content="Daksh Desai studies computer science at Arizona State University and builds iOS apps, web apps and C++ tools. Plan a route through the projects on an interactive 3D transit map." />
-    <meta name="theme-color" content="#111111" />
+    <meta name="description" content="Daksh Desai studies computer science at Arizona State University and builds iOS apps, web apps and C++ tools. Play with each project as a 3D toy." />
+    <meta name="theme-color" content="#ffb8d6" />
 
-    <link rel="icon" type="image/svg+xml" href="./assets/favicon-Bo-AXt-j.svg" />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon-BdBpIABR.svg" />
     <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
     <link rel="canonical" href="https://dakshdesai42.github.io/" />
 
@@ -15,306 +15,215 @@
     <meta property="og:url" content="https://dakshdesai42.github.io/" />
     <meta property="og:site_name" content="Daksh Desai" />
     <meta property="og:title" content="Daksh Desai" />
-    <meta property="og:description" content="iOS apps, web apps and C++ tools, drawn as a 3D transit map you can route through." />
+    <meta property="og:description" content="iOS apps, web apps and C++ tools, each one turned into a 3D toy you can play with." />
     <meta property="og:image" content="https://dakshdesai42.github.io/assets/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Daksh Desai's projects drawn as a 3D transit map with six colored lines" />
+    <meta property="og:image:alt" content="Daksh Desai's name in red 3D letters with colorful balls poured over them" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <script type="module" crossorigin src="./assets/index-CsWuQe28.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/data-CyfQfpDe.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-D9bx8I5R.css">
+    <script type="module" crossorigin src="./assets/index-DyAGOmf4.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DIUXsE34.css">
   </head>
   <body>
     <a class="skip" href="#projects">Skip to projects</a>
-
-    <header class="bar">
-      <a class="bar-name" href="#top">Daksh Desai</a>
-      <nav aria-label="Main">
-        <a href="#projects">Projects</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </header>
+    <div id="sheet" aria-hidden="true"></div>
 
     <main id="top">
-      <section class="hero wrap" aria-labelledby="name">
-        <div class="hero-head">
-          <h1 id="name">Daksh Desai</h1>
-          <p>
-            I’m a computer science student at Arizona State University. I build iOS apps, web apps and
-            C++ tools, and I’m looking for internships and new-grad roles.
-          </p>
+      <section class="hero" data-room="hero">
+        <nav class="wrap" aria-label="Main">
+          <a href="#projects">Projects</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="name-box" id="name-box">
+          <h1>Daksh<br />Desai</h1>
         </div>
-
-        <div class="planner" id="planner" hidden>
-          <div class="map" id="map" aria-hidden="true"></div>
-          <button type="button" class="map-toggle" id="map-toggle" hidden>Flat map</button>
-          <form class="trip" id="trip">
-            <div class="trip-field">
-              <label for="from">From</label>
-              <select id="from"></select>
-            </div>
-            <div class="trip-field">
-              <label for="to">To</label>
-              <select id="to"></select>
-            </div>
-            <div class="trip-result" id="trip-result" role="status">
-              Pick any stop on the map and my Pathfinder project, in C++, finds the cheapest way there.
-              Each stop costs 2 and changing lines costs 3.
-            </div>
-          </form>
+        <div class="intro">
+          <p>
+            I’m a computer science student at Arizona State University. I build iOS apps, web apps and C++
+            tools, and I’m looking for internships and new-grad roles.
+          </p>
+          <p><a class="button" href="#projects">Play with my projects</a></p>
         </div>
       </section>
 
       <div id="projects">
-        <article class="line" id="spendwise" data-line="S" data-doc="SpendWise">
-          <header class="sign">
-            <div class="wrap">
-              <span class="bullet" aria-hidden="true">S</span>
-              <h2>SpendWise</h2>
-              <p>An iPhone app for budgets, bills and shared expenses.</p>
-            </div>
-          </header>
-          <div class="wrap track">
-            <ul class="stops" aria-label="Built with">
-              <li>Swift</li><li>SwiftUI</li><li>WidgetKit</li><li>App Intents</li><li>Firebase</li><li>Cloud Functions</li><li>TypeScript</li><li>Plaid</li>
-            </ul>
-            <div class="body">
-              <div class="copy">
-                <img class="app-icon" src="./assets/spendwise-icon-Blt2kilh.webp" alt="SpendWise app icon" width="320" height="320" loading="lazy" />
-                <p class="lead">
-                  SpendWise tracks personal spending, savings goals and recurring bills, and splits group
-                  costs between friends in more than one currency.
-                </p>
-                <p>
-                  It started as a React prototype. I rebuilt it as a native SwiftUI app with home screen
-                  widgets and Siri shortcuts, backed by Firebase. It’s now about 60,000 lines of Swift
-                  with around 400 tests.
-                </p>
-                <p>
-                  Expenses sort themselves: an on-device naive Bayes classifier learns which category you
-                  use for each merchant, so nothing has to leave the phone to be categorized.
-                </p>
-                <a class="go" href="https://github.com/dakshdesai42/SpendWise">SpendWise on GitHub</a>
-              </div>
-
-              <div class="demo" id="settle" data-noindex>
-                <h3>Settle a group trip</h3>
-                <p>
-                  Change what each person paid. The biggest debtor pays the biggest creditor until everyone
-                  is even, the same greedy approach SpendWise uses to simplify debts.
-                </p>
-                <div class="settle-inputs" id="settle-inputs"></div>
-                <ul class="settle-out" id="settle-out" aria-live="polite"></ul>
-              </div>
+        <article class="room wrap-room" id="spendwise" data-room="mint" data-doc="SpendWise">
+          <div class="copy">
+            <h2>SpendWise</h2>
+            <p class="lead">An iPhone app for budgets, bills and splitting costs with friends.</p>
+            <p>
+              It started as a React prototype. I rebuilt it as a native SwiftUI app with home screen widgets
+              and Siri shortcuts, backed by Firebase. It’s now about 60,000 lines of Swift with around 400
+              tests.
+            </p>
+            <p>
+              Expenses sort themselves: an on-device naive Bayes classifier learns which category you use for
+              each merchant, so nothing has to leave the phone to be categorized.
+            </p>
+            <p class="made">Swift, SwiftUI, WidgetKit, App Intents, Firebase, Cloud Functions, TypeScript, Plaid</p>
+            <p><a class="button" href="https://github.com/dakshdesai42/SpendWise">SpendWise on GitHub</a></p>
+          </div>
+          <div class="toy" data-noindex>
+            <div class="stage rings" id="rings"><img class="still" src="./assets/rings-DkrRtcpA.webp" alt="" width="953" height="795" loading="lazy" /></div>
+            <div class="play">
+              <div class="people" id="people"></div>
+              <p>Each ring is $10 someone paid on a trip. SpendWise works out who owes whom.</p>
+              <p class="buttons needs-js">
+                <button type="button" class="button" id="settle">Settle up</button>
+                <button type="button" class="button plain" id="settle-reset">Start over</button>
+              </p>
+              <p class="out" id="settle-out" role="status"></p>
             </div>
           </div>
         </article>
 
-        <article class="line" id="pathfinder" data-line="P" data-doc="Pathfinder">
-          <header class="sign">
-            <div class="wrap">
-              <span class="bullet" aria-hidden="true">P</span>
+        <article class="room" id="pathfinder" data-room="yellow" data-doc="Pathfinder">
+          <div class="copy wrap split">
+            <div>
               <h2>Pathfinder</h2>
-              <p>Dijkstra’s shortest path in C++, with pictures.</p>
+              <p class="lead">Dijkstra’s shortest path in C++, with pictures.</p>
+              <p class="made">C++17, adjacency list, min-heap, Graphviz</p>
             </div>
-          </header>
-          <div class="wrap track">
-            <ul class="stops" aria-label="Built with">
-              <li>C++17</li><li>Adjacency list</li><li>Min-heap</li><li>Graphviz</li>
-            </ul>
-            <div class="body">
-              <div class="copy">
-                <p class="lead">
-                  Pathfinder reads a weighted graph, finds the cheapest route between two nodes, and exports
-                  a Graphviz file with that route highlighted.
-                </p>
-                <p>
-                  It uses an adjacency list and a min-heap priority queue, and stops as soon as the
-                  destination is settled instead of exploring the whole graph.
-                </p>
-                <p data-noindex>
-                  The map at the top of this page is routed by this exact C++ code, compiled to WebAssembly.
-                  The board shows every step it took on your last trip.
-                </p>
-                <figure>
-                  <img src="./assets/graph-Cj6cspyC.png" class="padded" alt="Weighted graph with the shortest path from node 0 through node 2 to node 3 highlighted" width="507" height="197" loading="lazy" />
-                  <figcaption>Pathfinder’s own output for a six-node graph</figcaption>
-                </figure>
-                <a class="go" href="https://github.com/dakshdesai42/Pathfinder---Graph-Visualizer-">Pathfinder on GitHub</a>
-              </div>
-
-              <div class="board" data-noindex>
-                <h3 id="board-title">Last trip</h3>
-                <div class="board-scroll" tabindex="0" role="region" aria-labelledby="board-title">
-                  <table>
-                    <thead><tr><th scope="col">Step</th><th scope="col">Settled</th><th scope="col">Cost</th><th scope="col">Next</th></tr></thead>
-                    <tbody id="board"></tbody>
-                  </table>
-                </div>
-              </div>
+            <div>
+              <p>
+                Pathfinder reads a weighted graph, finds the cheapest route between two nodes, and exports a
+                Graphviz file with that route highlighted. It stops as soon as the destination is settled
+                instead of exploring the whole graph.
+              </p>
+              <p><a class="button" href="https://github.com/dakshdesai42/Pathfinder---Graph-Visualizer-">Pathfinder on GitHub</a></p>
+            </div>
+          </div>
+          <div class="toy" data-noindex>
+            <div class="stage hills" id="hills"><img class="still" src="./assets/hills-CstdrC4E.webp" alt="" width="1920" height="807" loading="lazy" /></div>
+            <div class="play wrap needs-toys">
+              <p>
+                Click any tile and the ball rolls there. A step costs 1, plus 3 for every level up or down.
+                The route comes from Pathfinder’s real C++, running in your browser.
+              </p>
+              <p class="buttons">
+                <button type="button" class="button" id="hills-far">Roll to the far side</button>
+                <button type="button" class="button plain" id="hills-new">New hills</button>
+              </p>
+              <p class="out" id="hills-out" role="status"></p>
             </div>
           </div>
         </article>
 
-        <article class="line" id="search" data-line="M" data-doc="Mini Search Engine">
-          <header class="sign">
-            <div class="wrap">
-              <span class="bullet" aria-hidden="true">M</span>
-              <h2>Mini Search Engine</h2>
-              <p>Ranked search over a folder of local files.</p>
+        <article class="room wrap-room flip" id="search" data-room="sky" data-doc="Mini Search Engine">
+          <div class="copy">
+            <h2>Mini Search Engine</h2>
+            <p class="lead">Ranked search over a folder of local files.</p>
+            <p>
+              It builds an inverted index of your text files, normalizes the words, and ranks matches with
+              TF-IDF so rare words count for more than common ones. Each run can write a Markdown report and
+              an SVG chart of the top terms.
+            </p>
+            <p class="made">C++, tokenizer, inverted index, TF-IDF</p>
+            <div class="finder needs-js" data-noindex>
+              <label for="q">Search this page</label>
+              <input id="q" type="search" value="swift app" autocomplete="off" spellcheck="false" />
+              <p class="tries">Try
+                <button type="button">python</button>
+                <button type="button">shortest path</button>
+                <button type="button">internships</button>
+              </p>
+              <ol id="hits" aria-live="polite"></ol>
             </div>
-          </header>
-          <div class="wrap track">
-            <ul class="stops" aria-label="Built with">
-              <li>C++</li><li>Tokenizer</li><li>Inverted index</li><li>TF-IDF</li>
-            </ul>
-            <div class="body">
-              <div class="copy">
-                <p class="lead">
-                  It builds an inverted index of your text files, normalizes the words, and ranks matches with
-                  TF-IDF so rare words count for more than common ones.
-                </p>
-                <p>Each run can write a Markdown report and an SVG chart of the top terms.</p>
-                <figure>
-                  <img src="./assets/top_terms-CS3zIvz6.svg" alt="Bar chart of the most frequent terms in an indexed folder" width="900" height="520" loading="lazy" />
-                  <figcaption>A top-terms chart generated by the engine</figcaption>
-                </figure>
-              </div>
+          </div>
+          <div class="toy" data-noindex>
+            <div class="stage drawers" id="drawers"><img class="still" src="./assets/drawers-CbksvofQ.webp" alt="" width="953" height="809" loading="lazy" /></div>
+            <p class="play needs-toys">Every section of this page has a drawer. The better the match, the further it slides out.</p>
+          </div>
+        </article>
 
-              <div class="demo" data-noindex>
-                <h3><label for="q">Search this page</label></h3>
-                <p>A small JavaScript version of the same idea, indexing the sections you’re reading.</p>
-                <input id="q" type="search" value="python app" autocomplete="off" spellcheck="false" />
-                <p class="tries">Try
-                  <button type="button">swift</button>
-                  <button type="button">shortest path</button>
-                  <button type="button">internships</button>
-                </p>
-                <ol class="hits" id="hits" aria-live="polite"></ol>
+        <article class="room wrap-room" id="openclaw" data-room="peach" data-doc="OpenClaw Studio">
+          <div class="copy">
+            <h2>OpenClaw Studio</h2>
+            <p class="lead">Set up a personal AI agent from your phone, with no terminal and no YAML.</p>
+            <p>
+              Pick a template, choose what the agent may do, then chat with it. Risky permissions stay locked
+              until you turn on advanced mode, every agent keeps an audit log, and provisioning runs through a
+              job queue.
+            </p>
+            <p class="made">TypeScript, React, Next.js, Tailwind CSS, NextAuth, Express, Redis, BullMQ, SQLite</p>
+            <p><a class="button" href="https://github.com/dakshdesai42/openclaw-studio">OpenClaw Studio on GitHub</a></p>
+          </div>
+          <div class="toy" data-noindex>
+            <div class="stage claw" id="claw"><img class="still" src="./assets/claw-BJEGVe0Q.webp" alt="" width="953" height="1031" loading="lazy" /></div>
+            <div class="play needs-toys">
+              <p>Every capsule holds one of the app’s agent templates. Grab one to see what it does.</p>
+              <div class="buttons">
+                <label class="slide">Move the claw <input type="range" id="claw-x" step="any" /></label>
+                <button type="button" class="button" id="claw-go">Grab</button>
               </div>
+              <p class="out" id="claw-out" role="status"></p>
             </div>
           </div>
         </article>
 
-        <div class="pair">
-          <article class="line" id="openclaw" data-line="O" data-doc="OpenClaw Studio">
-            <header class="sign">
-              <div class="wrap">
-                <span class="bullet" aria-hidden="true">O</span>
-                <h2>OpenClaw Studio</h2>
-                <p>Set up a personal AI agent from your phone.</p>
-              </div>
-            </header>
-            <div class="wrap track">
-              <ul class="stops" aria-label="Built with">
-                <li>TypeScript</li><li>React</li><li>Next.js</li><li>Tailwind CSS</li><li>NextAuth</li><li>Express</li><li>Redis + BullMQ</li><li>SQLite</li>
-              </ul>
-              <div class="copy">
-                <p class="lead">Pick a template, choose what the agent may do, then chat with it. No terminal and no YAML.</p>
-                <p>
-                  Risky permissions stay locked until you turn on advanced mode, every agent keeps an audit log,
-                  and provisioning runs through a job queue.
-                </p>
-                <a class="go" href="https://github.com/dakshdesai42/openclaw-studio">OpenClaw Studio on GitHub</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="line" id="arena" data-line="A" data-doc="Accountability Arena">
-            <header class="sign">
-              <div class="wrap">
-                <span class="bullet" aria-hidden="true">A</span>
-                <h2>Accountability Arena</h2>
-                <p>Keep a habit by competing with your friends.</p>
-              </div>
-            </header>
-            <div class="wrap track">
-              <ul class="stops" aria-label="Built with">
-                <li>Python</li><li>Flask</li><li>SQLAlchemy</li><li>PostgreSQL</li><li>SQLite</li><li>JavaScript</li>
-              </ul>
-              <div class="copy">
-                <p class="lead">Start a challenge, share the code, and check in once a day to climb the leaderboard.</p>
-                <p>
-                  Consecutive days build a streak worth bonus points, and longer streaks unlock achievements.
-                  It’s a web app that installs to a phone’s home screen.
-                </p>
-                <a class="go" href="https://github.com/dakshdesai42/social_contract">Accountability Arena on GitHub</a>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <article class="line" id="site" data-line="T" data-doc="This Site">
-          <header class="sign">
-            <div class="wrap">
-              <span class="bullet" aria-hidden="true">T</span>
-              <h2>This Site</h2>
-              <p>A 3D map in the browser, with C++ doing the thinking.</p>
-            </div>
-          </header>
-          <div class="wrap track">
-            <ul class="stops" aria-label="Built with">
-              <li>TypeScript</li><li>Three.js</li><li>WebGL</li><li>GSAP</li><li>C++</li><li>WebAssembly</li><li>Vite</li>
-            </ul>
-            <div class="body">
-              <div class="copy">
-                <p class="lead">
-                  The map is a live Three.js scene. Every trip you plan is solved by Pathfinder’s C++ source,
-                  compiled to a 30 KB WebAssembly file.
-                </p>
-                <p>
-                  GSAP lays the tracks as you scroll. If your browser has no WebGL, or you’ve asked for less
-                  motion, you get a flat map with the same routes.
-                </p>
-                <a class="go" href="https://github.com/dakshdesai42/dakshdesai42.github.io">This site on GitHub</a>
-              </div>
-
-              <div class="demo" data-noindex>
-                <h3>Race C++ against JavaScript</h3>
-                <p>
-                  Both run Dijkstra corner to corner across a grid of 40,000 junctions, right here on your
-                  device.
-                </p>
-                <dl class="race">
-                  <div><dt>C++ in WebAssembly</dt><dd id="race-cpp">Not run</dd><i id="race-cpp-bar"></i></div>
-                  <div><dt>JavaScript</dt><dd id="race-js">Not run</dd><i id="race-js-bar"></i></div>
-                </dl>
-                <button type="button" class="go" id="race">Start the race</button>
-                <p class="race-note" id="race-note" role="status"></p>
-              </div>
+        <article class="room wrap-room flip" id="arena" data-room="lilac" data-doc="Accountability Arena">
+          <div class="copy">
+            <h2>Accountability Arena</h2>
+            <p class="lead">Keep a habit by competing with your friends.</p>
+            <p>
+              Start a challenge, share the code, and check in once a day to climb the leaderboard. Consecutive
+              days build a streak worth bonus points, and longer streaks unlock achievements. It’s a web app
+              that installs to a phone’s home screen.
+            </p>
+            <p class="made">Python, Flask, SQLAlchemy, PostgreSQL, SQLite, JavaScript</p>
+            <p><a class="button" href="https://github.com/dakshdesai42/social_contract">Accountability Arena on GitHub</a></p>
+          </div>
+          <div class="toy" data-noindex>
+            <div class="stage tower" id="tower"><img class="still" src="./assets/tower-AOBiIVqT.webp" alt="" width="953" height="953" loading="lazy" /></div>
+            <div class="play needs-toys">
+              <p>Stack a block for each day. You score 10 points, plus 5 for every day already in your streak.</p>
+              <p class="buttons"><button type="button" class="button" id="checkin">Start a streak</button></p>
+              <p class="out" id="tower-out" role="status"></p>
             </div>
           </div>
         </article>
       </div>
 
-      <section class="about wrap" id="about" data-doc="About" aria-labelledby="about-title">
-        <h2 id="about-title">About</h2>
-        <div>
-          <p class="lead">
-            I study computer science at Arizona State University in Tempe. I like working at both ends: the
-            data structures underneath, and the screen someone actually touches.
-          </p>
-          <p>
-            Lately that means native iOS and full-stack apps, with a growing interest in machine learning,
-            especially the visual side of it. I’m happy to collaborate on mobile apps, developer tools or
-            anything ML.
-          </p>
-        </div>
-      </section>
+      <div class="room last" data-room="lime">
+        <section class="wrap split" id="about" data-doc="About">
+          <h2>About me</h2>
+          <div>
+            <p class="lead">
+              I study computer science at Arizona State University in Tempe. I like working at both ends: the
+              data structures underneath, and the screen someone actually touches.
+            </p>
+            <p>
+              Lately that means native iOS and full-stack apps, with a growing interest in machine learning,
+              especially the visual side of it. I’m happy to collaborate on mobile apps, developer tools or
+              anything ML.
+            </p>
+          </div>
+        </section>
+        <section class="wrap split" id="site" data-doc="This site">
+          <h2>How this page works</h2>
+          <div>
+            <p>
+              The toys are drawn live with Three.js on one WebGL canvas, and GSAP moves them. Planck.js handles
+              the falling balls and capsules. Pathfinder’s C++ is compiled to WebAssembly, and the rest is
+              TypeScript, built with Vite.
+            </p>
+            <p><a class="button" href="https://github.com/dakshdesai42/dakshdesai42.github.io">This site on GitHub</a></p>
+          </div>
+        </section>
+      </div>
     </main>
 
-    <footer class="exit" id="contact" data-doc="Contact">
+    <footer class="contact" id="contact" data-room="red" data-doc="Contact">
       <div class="wrap">
         <h2>Contact</h2>
-        <p>I’m looking for internships and new-grad roles. Email is the quickest way to reach me.</p>
-        <p class="exit-mail">
-          <a href="mailto:ddesai35@asu.edu">ddesai35@asu.edu</a>
-          <button type="button" id="copy" data-noindex>Copy address</button>
+        <p class="lead">I’m looking for internships and new-grad roles. Email is the quickest way to reach me.</p>
+        <p class="mail"><a href="mailto:ddesai35@asu.edu">ddesai35@asu.edu</a></p>
+        <p class="buttons" data-noindex>
+          <button type="button" class="button" id="copy" aria-live="polite">Copy address</button>
+          <a class="button plain" href="https://github.com/dakshdesai42">GitHub</a>
         </p>
-        <p class="exit-links"><a href="https://github.com/dakshdesai42">GitHub: dakshdesai42</a></p>
       </div>
     </footer>
   </body>

@@ -1,12 +1,13 @@
 # dakshdesai42.github.io
 
-My portfolio, drawn as a 3D transit map: every line is a project and every stop is something it was built with.
-Live at <https://dakshdesai42.github.io>.
+My portfolio. Each project is a 3D toy that does what the software does: a ring stacker that settles group
+debts, a tray of hills with a shortest-path ball, a filing cabinet you can search, a claw machine full of agent
+templates, and a tower built out of check-ins. Live at <https://dakshdesai42.github.io>.
 
-- **Three.js** renders the map. Without WebGL, or with reduced motion on, an SVG map takes its place.
-- **C++ in WebAssembly** plans the trips. `site/cpp/pathfinder` is the unmodified graph code from
+- **Three.js** draws every toy on one canvas that moves with the page. Without WebGL you get pictures instead.
+- **C++ in WebAssembly** finds the ball's route. `site/cpp/pathfinder` is the unmodified graph code from
   [Pathfinder](https://github.com/dakshdesai42/Pathfinder---Graph-Visualizer-).
-- **GSAP** handles the scroll animation.
+- **Planck.js** does the physics for the balls and capsules, and **GSAP** the animation.
 - **TypeScript** and **Vite** build it.
 
 ## Working on it
@@ -23,4 +24,4 @@ npm run demo    # one self-contained file: demo-dist/index.html
 npm run wasm    # rebuild the C++, needs Zig
 ```
 
-Stations, lines and both map layouts are in `site/src/data.ts`.
+The page is `site/index.html`, and each toy is one file in `site/src/toys/`.
